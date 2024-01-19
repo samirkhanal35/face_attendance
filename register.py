@@ -98,7 +98,7 @@ def main():
         # Display the video feed in a specified region
         video_placeholder = st.empty()
 
-        cap = cv2.VideoCapture(0)
+        cap = cv2.VideoCapture(1)
         while recording:
             current_time = time.time()  # Get current time
             elapsed_time = current_time - start_time
@@ -128,11 +128,37 @@ def main():
         # video data augmentation part --------
         augment()
         print("frame data augmentation")
+        st.success("Video have been processed successfully !!!")
 
 
 # -------------------- Model Training --------------------------------------
     if st.button("Register", key="register_botton"):
         train_model()
+        st.success("Registration Completed !!!")
+
+    # ------------------- Removing Record ----------------------------------------
+    del_id_input = st.text_input("Enter Student ID to remove:")
+    if st.button("Remove Student", key="remove_botton"):
+        if del_id_input:
+            conn = sqlite3.connect(DB_PATH)
+            cursor = conn.cursor()
+            cursor.execute(
+                "DELETE FROM attendance WHERE ID = ?", (del_id_input,))
+            conn.commit()
+            conn.close()
+            augmented_ids_file = os.path.join(current_directory, "augmented_ids.txt")
+            with open(augmented_ids_file, "r") as f:
+                lines = f.readlines()
+
+            lines = [line.strip() for line in lines if line.strip() != del_id_input]
+
+            with open(augmented_ids_file, 'w') as file:
+                file.write('\n'.join(lines))
+
+            # Re-train the model after removing of id
+            train_model()
+
+            st.success("Student information removed successfully and model ready to use !!!")
 
     # ------------------------- Display attendance records -------------------
     conn = sqlite3.connect(DB_PATH)

@@ -32,6 +32,8 @@ def load_data_from_directory(directory):
     labels = []
 
     for subfolder in os.listdir(directory):
+        if '.DS_Store' in subfolder:
+            continue
         subfolder_path = os.path.join(directory, subfolder)
 
         for filename in os.listdir(subfolder_path):

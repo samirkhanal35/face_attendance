@@ -8,6 +8,9 @@ import numpy as np
 def augment_image(img):
     augmented_images = []
 
+    # Saving original image
+    augmented_images.append(img)
+
     # Flip the image horizontally
     augmented_images.append(cv2.flip(img, 1))
 
@@ -33,20 +36,20 @@ def augment_image(img):
     augmented_images.append(dark_img)
 
     # Add spotlights
-    mask_center = np.zeros(img.shape[:2], dtype=np.uint8)
-    mask_edges = np.zeros(img.shape[:2], dtype=np.uint8)
+    # mask_center = np.zeros(img.shape[:2], dtype=np.uint8)
+    # mask_edges = np.zeros(img.shape[:2], dtype=np.uint8)
 
-    center_x, center_y = img.shape[1] // 2, img.shape[0] // 2
-    cv2.circle(mask_center, (center_x, center_y), 100, 255, -1)
-    cv2.circle(mask_edges, (center_x, center_y), 100, 255, -1)
+    # center_x, center_y = img.shape[1] // 2, img.shape[0] // 2
+    # cv2.circle(mask_center, (center_x, center_y), 100, 255, -1)
+    # cv2.circle(mask_edges, (center_x, center_y), 100, 255, -1)
 
-    edge_radius = min(center_x, center_y)
-    cv2.circle(mask_edges, (center_x, center_y), edge_radius, 0, -1)
+    # edge_radius = min(center_x, center_y)
+    # cv2.circle(mask_edges, (center_x, center_y), edge_radius, 0, -1)
 
-    spotlight_center = cv2.bitwise_and(img, img, mask=mask_center)
-    spotlight_edges = cv2.bitwise_and(img, img, mask=mask_edges)
+    # spotlight_center = cv2.bitwise_and(img, img, mask=mask_center)
+    # spotlight_edges = cv2.bitwise_and(img, img, mask=mask_edges)
 
-    augmented_images.extend([spotlight_center, spotlight_edges])
+    # augmented_images.extend([spotlight_center, spotlight_edges])
 
     return augmented_images
 
